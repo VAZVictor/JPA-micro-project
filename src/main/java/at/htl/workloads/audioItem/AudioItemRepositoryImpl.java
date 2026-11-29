@@ -23,7 +23,8 @@ public class AudioItemRepositoryImpl implements AudioItemRepository {
                         """
                         select distinct a from AudioItem a
                         join fetch a.artist
-                        left join fetch a.genres
+                        left join fetch a.genreLinks gl
+                        left join fetch gl.genre
                         order by a.title
                         """,
                         AudioItem.class
@@ -42,7 +43,8 @@ public class AudioItemRepositoryImpl implements AudioItemRepository {
                         select distinct t from Track t
                         join fetch t.artist
                         left join fetch t.album
-                        left join fetch t.genres
+                        left join fetch t.genreLinks gl
+                        left join fetch gl.genre
                         order by t.title
                         """,
                         Track.class
@@ -60,7 +62,8 @@ public class AudioItemRepositoryImpl implements AudioItemRepository {
                         """
                         select distinct p from PodcastEpisode p
                         join fetch p.artist
-                        left join fetch p.genres
+                        left join fetch p.genreLinks gl
+                        left join fetch gl.genre
                         order by p.showName, p.episodeNumber
                         """,
                         PodcastEpisode.class

@@ -3,6 +3,7 @@ package at.htl.workloads;
 import at.htl.workloads.album.Album;
 import at.htl.workloads.artist.Artist;
 import at.htl.workloads.audioItem.AudioItem;
+import at.htl.workloads.audioItem.AudioItemGenre;
 import at.htl.workloads.audioItem.PodcastEpisode;
 import at.htl.workloads.audioItem.Track;
 import at.htl.workloads.device.Device;
@@ -40,6 +41,7 @@ class EntityRelationshipTest {
                 relationshipExists(User.class, ListeningSession.class),
                 relationshipExists(Artist.class, Album.class),
                 relationshipExists(Artist.class, AudioItem.class),
+                relationshipExists(AudioItem.class, AudioItemGenre.class),
                 relationshipExists(Album.class, Track.class),
                 relationshipExists(AudioItem.class, PlaylistEntry.class),
                 relationshipExists(AudioItem.class, ListeningSession.class),

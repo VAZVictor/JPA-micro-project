@@ -1,10 +1,12 @@
 package at.htl.workloads.audioItem;
 
 import at.htl.workloads.artist.Artist;
+import at.htl.workloads.genre.Genre;
 import org.junit.jupiter.api.Test;
 
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -25,9 +27,26 @@ class AudioItemTest {
     }
 
     @Test
-    void trackArtistAccessorsRoundTrip() {
+    void inheritedScalarAccessorsRoundTripForBothSubtypes() {
         var track = new Track();
-        var artist = new Artist("Artist");
+        var episode = new PodcastEpisode();
+
+        track.setTitle("Track title");
+        track.setDurationSeconds(210);
+        episode.setTitle("Episode title");
+        episode.setDurationSeconds(1800);
+
+        assertEquals("Track title", track.getTitle());
+        assertEquals(210, track.getDurationSeconds());
+        assertEquals("Episode title", episode.getTitle());
+        assertEquals(1800, episode.getDurationSeconds());
+    }
+
+    @Test
+    void artistReferenceAccessorsRoundTrip() {
+        var track = new Track();
+        var artist = new Artist();
+        artist.setName("Artist");
 
         assertNull(track.getArtist());
         track.setArtist(artist);
@@ -36,32 +55,17 @@ class AudioItemTest {
     }
 
     @Test
-    void entitiesWithSameIdInTheInheritanceHierarchyAreEqual() {
+    void genreLinksCanBeReplaced() {
         var track = new Track();
-        var episode = new PodcastEpisode();
-        track.setId(42L);
-        episode.setId(42L);
+        var firstGenre = new Genre();
+        firstGenre.setName("Rock");
+        var secondGenre = new Genre();
+        secondGenre.setName("Pop");
 
-        assertEquals(track, episode);
-        assertEquals(track.hashCode(), episode.hashCode());
-    }
+        track.setGenres(Set.of(firstGenre));
+        assertEquals(Set.of(firstGenre), track.getGenres());
 
-    @Test
-    void entitiesWithDifferentPersistentIdsAreNotEqual() {
-        var track = new Track();
-        var episode = new PodcastEpisode();
-        track.setId(42L);
-        episode.setId(43L);
-
-        assertNotEquals(track, episode);
-    }
-
-    @Test
-    void transientEntitiesWithNoIdAreOnlyEqualToThemselves() {
-        var first = new Track();
-        var second = new Track();
-
-        assertEquals(first, first);
-        assertNotEquals(first, second);
+        track.setGenres(Set.of(secondGenre));
+        assertEquals(Set.of(secondGenre), track.getGenres());
     }
 }

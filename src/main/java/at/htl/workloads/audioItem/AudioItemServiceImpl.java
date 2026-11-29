@@ -114,8 +114,7 @@ public class AudioItemServiceImpl implements AudioItemService {
         track.setDurationSeconds(request.durationSeconds());
         track.setTrackNumber(request.trackNumber());
         if (request.genreIds() != null) {
-            track.getGenres().clear();
-            track.getGenres().addAll(resolveGenres(request.genreIds()));
+            track.setGenres(resolveGenres(request.genreIds()));
         }
 
         return audioItemMapper.toTrackDto(track);

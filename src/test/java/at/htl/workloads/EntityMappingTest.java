@@ -3,6 +3,7 @@ package at.htl.workloads;
 import at.htl.workloads.album.Album;
 import at.htl.workloads.artist.Artist;
 import at.htl.workloads.audioItem.AudioItem;
+import at.htl.workloads.audioItem.AudioItemGenre;
 import at.htl.workloads.audioItem.PodcastEpisode;
 import at.htl.workloads.audioItem.Track;
 import at.htl.workloads.device.Device;
@@ -40,7 +41,7 @@ class EntityMappingTest {
 
     @Test
     void persistentClassesAreEntities() {
-        var entityTypes = List.of(Album.class, Artist.class, AudioItem.class, Track.class,
+        var entityTypes = List.of(Album.class, Artist.class, AudioItem.class, AudioItemGenre.class, Track.class,
                 PodcastEpisode.class, Device.class, Favorite.class, Genre.class,
                 ListeningSession.class, Playlist.class, PlaylistEntry.class, User.class);
 
@@ -53,7 +54,7 @@ class EntityMappingTest {
     @Test
     void standaloneEntitiesAndInheritanceRootUseGeneratedLongIdentityIds()
             throws NoSuchFieldException, NoSuchMethodException {
-        var idTypes = List.of(Album.class, Artist.class, AudioItem.class, Device.class,
+        var idTypes = List.of(Album.class, Artist.class, AudioItem.class, AudioItemGenre.class, Device.class,
                 Favorite.class, Genre.class, ListeningSession.class, Playlist.class, User.class);
 
         for (var idType : idTypes) {
