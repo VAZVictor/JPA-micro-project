@@ -1,7 +1,6 @@
 package at.htl.workloads;
 
-import at.htl.workloads.artist.Artist;
-import at.htl.workloads.audioItem.Track;
+import at.htl.workloads.audioItem.AudioItem;
 import at.htl.workloads.playlist.Playlist;
 import at.htl.workloads.playlist.PlaylistEntry;
 import jakarta.persistence.CascadeType;
@@ -27,25 +26,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class RelationshipMappingTest {
 
     @Test
-    void artistTrackRelationshipHasOneOwningSideAndLoadsLazily() throws NoSuchFieldException {
-        var tracksField = Artist.class.getDeclaredField("tracks");
-        var oneToMany = tracksField.getAnnotation(OneToMany.class);
-        assertNotNull(oneToMany);
-        assertEquals("artist", oneToMany.mappedBy());
-        assertEquals(FetchType.LAZY, oneToMany.fetch());
-        assertEquals(0, oneToMany.cascade().length,
-                "Artist and tracks have independent lifecycles");
-        assertFalse(oneToMany.orphanRemoval());
-        assertFalse(tracksField.isAnnotationPresent(JoinColumn.class),
-                "The inverse side must not own the foreign key");
-
-        var artistField = Track.class.getDeclaredField("artist");
+    void audioItemToArtistRelationshipOwnsARequiredLazyForeignKey() throws NoSuchFieldException {
+        var artistField = AudioItem.class.getDeclaredField("artist");
         var manyToOne = artistField.getAnnotation(ManyToOne.class);
         assertNotNull(manyToOne);
         assertEquals(FetchType.LAZY, manyToOne.fetch());
+        assertFalse(manyToOne.optional(), "Every AudioItem needs an artist");
+
         var joinColumn = artistField.getAnnotation(JoinColumn.class);
-        assertNotNull(joinColumn, "Track owns the foreign key to Artist");
+        assertNotNull(joinColumn, "AudioItem owns the foreign key to Artist");
         assertEquals("artist_id", joinColumn.name());
+        assertFalse(joinColumn.nullable());
     }
 
     @Test
@@ -65,7 +56,7 @@ class RelationshipMappingTest {
 
         var orderBy = entriesField.getAnnotation(OrderBy.class);
         assertNotNull(orderBy, "Playlist details must be ordered by position");
-        assertEquals("position", orderBy.value());
+        assertEquals("id.position", orderBy.value());
     }
 
     @Test
