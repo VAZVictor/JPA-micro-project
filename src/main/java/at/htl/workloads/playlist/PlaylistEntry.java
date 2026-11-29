@@ -1,36 +1,33 @@
 package at.htl.workloads.playlist;
 
 import at.htl.workloads.audioItem.AudioItem;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.MapsId;
+
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "playlist_entry")
 public class PlaylistEntry {
 
     @EmbeddedId
     private PlaylistEntryId id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("playlistId")
-    @JoinColumn(name = "playlist_id")
+    @JoinColumn(name = "playlist_id", nullable = false)
     private Playlist playlist;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("audioItemId")
-    @JoinColumn(name = "audio_item_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "audio_item_id", nullable = false)
     private AudioItem audioItem;
 
-    private int position;
-
-    public PlaylistEntry() {
-    }
-
-    public PlaylistEntry(Playlist playlist, AudioItem audioItem, int position) {
-        this.playlist = playlist;
-        this.audioItem = audioItem;
-        this.position = position;
-        this.id = new PlaylistEntryId(playlist.getId(), audioItem.getId());
-    }
+    @Column(nullable = false)
+    private LocalDateTime addedAt;
 
     public PlaylistEntryId getId() {
         return id;
@@ -56,23 +53,11 @@ public class PlaylistEntry {
         this.audioItem = audioItem;
     }
 
-    public int getPosition() {
-        return position;
+    public LocalDateTime getAddedAt() {
+        return addedAt;
     }
 
-    public void setPosition(int position) {
-        this.position = position;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof PlaylistEntry other)) return false;
-        return id != null && id.equals(other.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return PlaylistEntry.class.hashCode();
+    public void setAddedAt(LocalDateTime addedAt) {
+        this.addedAt = addedAt;
     }
 }

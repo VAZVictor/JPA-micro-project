@@ -1,23 +1,33 @@
 package at.htl.workloads.audioItem;
 
-import at.htl.workloads.artist.Artist;
-import jakarta.persistence.*;
+import at.htl.workloads.album.Album;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Track extends AudioItem {
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "artist_id")
-    private Artist artist;
+    @JoinColumn(name = "album_id")
+    private Album album;
 
-    public Track() {
+    private Integer trackNumber;
+
+    public Album getAlbum() {
+        return album;
     }
 
-    public Artist getArtist() {
-        return artist;
+    public void setAlbum(Album album) {
+        this.album = album;
     }
 
-    public void setArtist(Artist artist) {
-        this.artist = artist;
+    public Integer getTrackNumber() {
+        return trackNumber;
+    }
+
+    public void setTrackNumber(Integer trackNumber) {
+        this.trackNumber = trackNumber;
     }
 }
