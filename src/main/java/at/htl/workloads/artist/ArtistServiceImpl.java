@@ -23,9 +23,26 @@ public class ArtistServiceImpl implements ArtistService {
     @Override
     @Transactional
     public ArtistDTO createArtist(CreateArtistRequest request) {
+        if (request == null) {
+            throw new InvalidRequestException("Artist request is required");
+        }
+
+        String name = request.name();
+        if (name == null || name.isBlank()) {
+            throw new InvalidRequestException("Name is required");
+        }
+        if (name.length() > 200) {
+            throw new InvalidRequestException("Name must be at most 200 characters");
+        }
+
+        String country = request.country();
+        if (country != null && country.length() > 100) {
+            throw new InvalidRequestException("Country must be at most 100 characters");
+        }
+
         var artist = new Artist();
-        artist.setName(request.name());
-        artist.setCountry(request.country());
+        artist.setName(name.trim());
+        artist.setCountry(country == null ? null : country.trim());
         artistRepository.add(artist);
 
         return artistMapper.toDto(artist);
