@@ -1,3 +1,13 @@
+-- Demo and test data (dev + test profiles only, never in prod).
+-- Repeatable migration: Flyway re-runs it whenever this file changes, after all
+-- versioned migrations. It starts from empty tables, so every run gives the same state.
+
+truncate table soundvault.playlist_entry, soundvault.playlist, soundvault.listening_session,
+               soundvault.favorite, soundvault.device, soundvault.app_user,
+               soundvault.audio_item_genre, soundvault.track, soundvault.podcast_episode,
+               soundvault.audio_item, soundvault.genre, soundvault.album, soundvault.artist
+    restart identity cascade;
+
 insert into soundvault.artist (id, name, country) values (1, 'Bilderbuch', 'Austria');
 insert into soundvault.artist (id, name, country) values (2, 'Wanda', 'Austria');
 insert into soundvault.artist (id, name, country) values (3, 'Daft Punk', 'France');
