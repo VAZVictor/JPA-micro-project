@@ -23,8 +23,8 @@ Milestone `Production day`, due 2026-12-30.
   documented via OpenAPI (`/q/openapi`, Swagger UI at `/q/swagger-ui` in dev)
 - **Versioned schema** - Flyway migration `V1`, Hibernate only validates; demo data is a
   separate repeatable migration loaded in `dev` and `test` only
-- **Angular client** - dashboard, search and playlist views (still on built-in demo data,
-  see [Client](#client))
+- **Angular client** - live catalogue and playlist views, profile selection and favorite toggling
+  via the REST API (see [Client](#client))
 
 ## Team
 
@@ -354,9 +354,11 @@ Components: `App` (shell, view state, computed filters), `Sidebar`, `PageHeading
 (search), `OverviewPage` (stat cards, recent tracks, playlists), `TrackList`,
 `PlaylistCollection`.
 
-**Limitation:** the client still uses hardcoded demo data in `app.ts`. `provideHttpClient()`
-and `API_BASE_URL` are set up, but no component calls the REST API yet. The demo
-therefore shows the use cases through Swagger UI / `curl`.
+The client loads users (`GET /api/users`), tracks (`GET /api/tracks`), playlists
+(`GET /api/playlists?userId=...`) and favorites (`GET /api/users/{id}/favorites`). Switching
+profiles reloads profile-specific data. Track rows add or remove favorites through
+`POST /api/users/{id}/favorites` and `DELETE /api/users/{id}/favorites/{audioItemId}`.
+Loading and API errors are shown in the interface; playlist display is read-only.
 
 ## Requirement coverage
 
@@ -376,7 +378,7 @@ therefore shows the use cases through Swagger UI / `curl`.
 | Local database setup | done | #2 | `docker-compose.yml`, `.env.example` | - | manual (`docker compose up --wait`) |
 | Good test coverage | done | #11, #21 | `src/test` | - | 88 tests |
 | CI | done | #7 | `.github/workflows/ci.yml` | - | runs `./mvnw verify` |
-| Use-case client | partial | #13 | `frontend/` | - | 6 Vitest tests; client not yet wired to the API |
+| Use-case client | done | #13 | `frontend/` | `/tracks`, `/playlists`, `/users/{id}/favorites` | 6 Vitest tests; API-backed catalogue and favorite workflow |
 | Documented special cases | done | #12 | [Problems we hit](#problems-we-hit) | - | - |
 | Short demonstration | done | #12 | [Demo script](#demo-script-5-minutes) | - | - |
 
