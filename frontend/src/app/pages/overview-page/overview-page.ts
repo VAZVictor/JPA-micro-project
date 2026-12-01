@@ -15,5 +15,7 @@ export class OverviewPage {
   readonly totalTrackCount = input.required<number>();
   readonly totalPlaylistCount = input.required<number>();
   readonly favoriteCount = input.required<number>();
+  readonly pendingFavoriteIds = input<ReadonlySet<number>>(new Set());
+  readonly favoriteToggle = output<number>();
   readonly navigate = output<View>();
 }

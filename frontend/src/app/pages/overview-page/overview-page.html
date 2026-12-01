@@ -37,7 +37,11 @@
       <div><p class="eyebrow">FRISCH IN DEINER SAMMLUNG</p><h2>Zuletzt hinzugefügt</h2></div>
       <button class="text-button" type="button" (click)="navigate.emit('tracks')">Alle Tracks <span aria-hidden="true">→</span></button>
     </div>
-    <app-track-list [tracks]="tracks().slice(0, 4)" />
+    <app-track-list
+      [tracks]="tracks().slice(0, 4)"
+      [pendingFavoriteIds]="pendingFavoriteIds()"
+      (favoriteToggle)="favoriteToggle.emit($event)"
+    />
   </section>
 
   <section class="content-card">

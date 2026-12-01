@@ -110,6 +110,8 @@
 }
 
 .status-dot { display: inline-block; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #4eaa78; }
+.demo-note.disconnected .status-dot { background: #d18487; }
+.demo-note.connecting .status-dot { background: #d6aa60; }
 .profile { display: flex; align-items: center; gap: 10px; padding: 16px 7px 1px; border-top: 1px solid #edf0ed; }
 .avatar { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 50%; background: #f1e8dc; color: #765d43; font-size: 10px; font-weight: 750; }
 .profile-copy { font-size: 11px; font-weight: 650; }

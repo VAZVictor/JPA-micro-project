@@ -18,11 +18,10 @@
   </nav>
 
   <div class="sidebar-bottom">
-    <div class="demo-note"><span class="status-dot"></span>Lokale Beispieldaten</div>
+    <div class="demo-note" [class.disconnected]="connectionStatus() === 'Verbindung fehlgeschlagen'" [class.connecting]="connectionStatus() === 'Verbinde …'"><span class="status-dot"></span>{{ connectionStatus() }}</div>
     <div class="profile">
-      <span class="avatar" aria-hidden="true">AM</span>
-      <span class="profile-copy">Alex Morgan<small>Musikliebhaber</small></span>
-      <span class="profile-more" aria-hidden="true">···</span>
+      <span class="avatar" aria-hidden="true">{{ profileInitials() }}</span>
+      <span class="profile-copy">{{ profileName() }}<small>Aktives Profil</small></span>
     </div>
   </div>
 </aside>

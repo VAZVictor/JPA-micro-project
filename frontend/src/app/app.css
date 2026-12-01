@@ -5,10 +5,14 @@
 .breadcrumb { color: #7c867e; font-size: 11px; }
 .breadcrumb > span { padding: 0 8px; color: #c0c7c1; }
 .topbar-right { display: flex; align-items: center; gap: 17px; }
+.profile-control { display: flex; align-items: center; gap: 7px; color: #89938c; font-size: 10px; }
+.profile-control select { max-width: 145px; padding: 6px 23px 6px 9px; border: 1px solid #e1e8e2; border-radius: 7px; background: #fff; color: #374239; font: inherit; }
 .demo-badge { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #e1e8e2; border-radius: 20px; color: #718078; font-size: 8px; font-weight: 750; letter-spacing: 1px; }
 .status-dot { display: inline-block; width: 6px; height: 6px; flex: none; border-radius: 50%; background: #4eaa78; }
 .top-avatar { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: #f1e8dc; color: #765d43; font-size: 9px; font-weight: 750; }
 .page-content { width: min(1160px, 100%); margin: 0 auto; padding: 38px 42px 22px; }
+.api-message { margin: 0 0 12px; padding: 10px 13px; border: 1px solid #e1e8e2; border-radius: 8px; background: #fff; color: #647269; font-size: 11px; }
+.error-message { border-color: #f0d5d5; background: #fff8f8; color: #994f53; }
 .library-card { min-width: 0; padding: 20px 20px 13px; border: 1px solid #e9ede9; border-radius: 11px; background: #fff; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .eyebrow { margin: 0 0 5px; color: #8d9890; font-size: 8px; font-weight: 750; letter-spacing: 1.45px; }

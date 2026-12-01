@@ -12,8 +12,9 @@
 .track-main strong { display: block; overflow: hidden; color: #374239; font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .track-main small { display: block; overflow: hidden; margin-top: 4px; color: #969f98; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .track-duration { color: #8b958e; font-size: 9px; }
-.favorite-mark, .favorite-placeholder { width: 14px; flex: none; text-align: center; }
-.favorite-mark { color: #d18487; font-size: 11px; }
+.favorite-toggle { width: 24px; flex: none; padding: 3px; border: 0; background: transparent; color: #a3aba5; font: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.favorite-toggle.is-favorite { color: #d18487; }
+.favorite-toggle:disabled { cursor: wait; opacity: .55; }
 .empty-state { padding: 24px 5px; color: #8b958e; font-size: 11px; text-align: center; }
 :host-context(.library-card) .track-row { padding: 11px 2px; }
 :host-context(.library-card) .track-art { width: 42px; height: 42px; }

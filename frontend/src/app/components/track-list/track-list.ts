@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Track } from '../../models/music.models';
 
 @Component({
@@ -8,4 +8,6 @@ import { Track } from '../../models/music.models';
 })
 export class TrackList {
   readonly tracks = input.required<Track[]>();
+  readonly pendingFavoriteIds = input<ReadonlySet<number>>(new Set());
+  readonly favoriteToggle = output<number>();
 }
