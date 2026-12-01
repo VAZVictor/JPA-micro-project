@@ -143,9 +143,10 @@ managed entity and rely on dirty checking.
 Requires **JDK 25**, Docker (or a local PostgreSQL 16), and Node.js matching Angular 22.
 
 ```bash
-# 1. database - no docker-compose.yml yet (issue #2)
-docker run --name soundvault-db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres \
-  -e POSTGRES_DB=postgres -p 5432:5432 -v soundvault-data:/var/lib/postgresql/data -d postgres:16
+# 1. database - PostgreSQL 16 via docker compose (healthcheck + named volume)
+cp .env.example .env          # set DB_PORT if 5432 is taken
+docker compose up -d postgres
+docker compose ps             # wait for "healthy"
 
 # 2. backend - schema soundvault is created automatically
 ./mvnw quarkus:dev            # Windows: mvnw.cmd quarkus:dev
@@ -173,8 +174,10 @@ Once resources exist (issue #14): `curl http://localhost:8080/q/openapi?format=y
 | `quarkus.hibernate-orm.log.sql` | `true` | SQL in the log, useful for the demo |
 | `quarkus.http.cors.origins` | `*` | dev only, lets port 4200 call the API |
 
-Connection defaults to `jdbc:postgresql://localhost:5432/postgres`, user/password
-`postgres`. Override via env, e.g. `QUARKUS_DATASOURCE_JDBC_URL`. Profiles `dev` and
+Connection is built from `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+(defaults `localhost:5432/soundvault`, user/password `soundvault`). Quarkus and
+`docker compose` both read them from `.env`, so one file configures the container and the app.
+The `test` profile uses Quarkus Dev Services (a throwaway Testcontainers PostgreSQL). Profiles `dev` and
 `test` are required by issue #1 but not created yet.
 
 Frontend: `frontend/src/app/core/api.config.ts` exports
