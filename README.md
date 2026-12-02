@@ -481,4 +481,4 @@ has already been applied. Whoever hits a problem adds it to
 
 ## License
 
-No license file. Course project.
+No license needed for finished School Project.
